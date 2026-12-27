@@ -12,23 +12,19 @@ Pulse puts the answer on your Windows 11 taskbar. Click the meters to see whatâ€
 
 ## From taskbar to dashboard
 
-<table>
-<tr><th>On the taskbar</th><th>After one click</th></tr>
-<tr>
-<td width="50%" valign="top">
+### On the Windows 11 taskbar
 
-<img alt="Pulse taskbar meters with two GPU memory bars, CPU and RAM" width="338" src="docs/images/taskbar.png">
+Glance at GPU memory, CPU and RAM without leaving your work. Pulse fits into free space on the primary taskbar. The Windows Start button and File Explorer are visible on the right of this view.
 
-Pulse fits into a free spot on the main Windows taskbar. Two GPU memory bars, CPU and RAM stay in view while you work.
+![Pulse meters in the Windows 11 taskbar beside Start and File Explorer](docs/images/windows-taskbar.png)
 
-Click anywhere on the strip to open the panel above it. Pick a card to see its biggest VRAM users, or choose **Open dashboard** for every process.
+### After one click
 
-Click outside or press Escape to dismiss.
+Click the strip to open the panel directly above it. Switch GPUs to see which apps hold the most VRAM, or choose **Open dashboard** for the full process list. Click outside or press Escape to dismiss.
 
-</td>
-<td width="50%"><img alt="Expanded taskbar panel with VRAM history, temperature, the three largest users and the Open dashboard button" width="368" src="docs/images/taskbar-open.png"></td>
-</tr>
-</table>
+![Pulse expanded above the same Windows 11 taskbar, showing memory history, temperature and the three biggest VRAM users](docs/images/windows-taskbar-open.png)
+
+*Both views show the same section of a real Windows 11 taskbar with sample Pulse readings and a demo background.*
 
 ## Pick a card. See its apps.
 
