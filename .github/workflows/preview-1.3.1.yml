@@ -1,0 +1,62 @@
+name: Publish Pulse 1.3.1 preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/preview-1.3.1.yml']
+permissions: {}
+jobs:
+  windows:
+    # This release can only run on the transition from the reviewed source.
+    if: github.repository == 'dreamstack/Pulse' && github.event.before == '95e53ff92ae79a519f9e5c75170d90323e258950'
+    runs-on: windows-2025
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      SOURCE_REVISION: 95e53ff92ae79a519f9e5c75170d90323e258950
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    steps:
+      - name: Retrieve the exact public source and Microsoft SDK
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/dreamstack/Pulse.git $env:SOURCE_REVISION
+          git checkout --detach FETCH_HEAD
+          if ((git rev-parse HEAD) -ne $env:SOURCE_REVISION) { throw 'Revision mismatch' }
+          $sdk=Join-Path $env:RUNNER_TEMP 'dotnet-x64.zip'
+          Invoke-WebRequest 'https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.405/dotnet-sdk-10.0.405-win-x64.zip' -OutFile $sdk
+          if ((Get-FileHash $sdk -Algorithm SHA512).Hash -ne '0f6f74b00a3a610520f722ae54ef00fdd5039df797eae23f42ed705a0d7d156759ca4aedbf888f5039d60d75e9a547e330e03e3f73a567a06c519fb09237c282') { throw 'Unexpected SDK' }
+          [IO.Compression.ZipFile]::ExtractToDirectory($sdk, (Join-Path $PWD 'artifacts/sdk'))
+      - name: Build, test and package for Windows x64
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          ./scripts/Build.ps1 -Configuration Release
+          ./scripts/Test.ps1 -Suite Unit -Configuration Release
+          ./scripts/Publish.ps1 -Runtime win-x64
+          ./scripts/BuildInstaller.ps1
+          foreach ($file in 'Pulse-win-x64.zip','Pulse-win-x64.msi') {
+            $path="artifacts/release/$file"
+            if ((Get-FileHash -LiteralPath $path).Hash -ne (Get-Content "$path.sha256").Split(' ')[0]) { throw 'Checksum mismatch' }
+          }
+      - name: Publish only the two packages and their SHA-256 files
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference='Stop'
+          Set-Location artifacts/release
+          @'
+          ## Your GPU looks idle. Your next model won’t fit. Where did the VRAM go?
+
+          Click the taskbar meters, pick a GPU and see the processes holding memory. Press **Ctrl+J** to ask about an optional diagnostic snapshot. Local chat uses Ollama or LM Studio. ChatGPT uses the signed-in Codex client. Claude opens in your browser with a reviewed prompt.
+
+          **Windows 11 x64** · Use **Pulse-win-x64.msi** to install for your account or extract all of **Pulse-win-x64.zip** for portable use. These unsigned builds include .NET. Verify the matching SHA-256 checksum before opening.
+
+          **Preview limits** · The interactive Windows test run on this revision had 54 passes and one blocked live Ollama check. Real Recycle Bin transfer, restore and expiration still need isolated validation. Leave cleanup and the timer off for now. First launch can take several seconds. Packages were rebuilt from the same revision by GitHub Actions.
+
+          [See the screenshots and all ten themes](https://github.com/dreamstack/Pulse#from-taskbar-to-dashboard) · [User guide](https://github.com/dreamstack/Pulse/blob/main/docs/USER_GUIDE.md)
+          '@ | Set-Content -LiteralPath release.md -Encoding utf8NoBOM
+          gh release create v1.3.1-preview.1 Pulse-win-x64.msi Pulse-win-x64.msi.sha256 Pulse-win-x64.zip Pulse-win-x64.zip.sha256 --repo dreamstack/Pulse --target $env:SOURCE_REVISION --prerelease --title "Pulse 1.3.1 preview for Windows 11 · Ask Pulse" --notes-file release.md
+          if ($LASTEXITCODE -ne 0) { throw 'Release could not be created' }
