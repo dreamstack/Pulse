@@ -1,5 +1,5 @@
 Pulse for Windows 11 x64
-Version 1.3.0 • Unsigned • https://github.com/dreamstack/Pulse
+Version 1.3.1 • Unsigned • https://github.com/dreamstack/Pulse
 
 For the ZIP, extract all files together. For the per-user Windows installation, start Pulse from the Start menu.
 The dashboard opens at 1280 × 720. Drag an edge or corner to resize between 854 × 480 and 1280 × 1280 screen pixels. The available work area takes priority. Maximize fills your display and Restore returns to the previous window size.

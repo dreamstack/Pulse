@@ -28,6 +28,7 @@ public sealed partial class Shell
             ("Size","Size",100),("VRAM","Vram",105),("Checked","When",105)})
             table.Columns.Add(new GridViewColumn{ Header=title, DisplayMemberBinding=new System.Windows.Data.Binding(key),Width=width });
         modelList.View=table;
+        modelList.SetResourceReference(ItemsControl.ItemContainerStyleProperty,"ModelItem");
         modelList.SelectionChanged+=(_,_)=>ModelActions();
         unload=Button("Unload model",()=>{if(modelList.SelectedItem is ModelRow row) Unload(row.Item);},"PrimaryButton");
         openModel=Button("Show in folder",()=>{if(modelList.SelectedItem is ModelRow row) OpenLocation(row.Item.Path!);});

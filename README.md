@@ -1,18 +1,86 @@
 # Pulse
 
-**Which app is using which GPU, and how much room is left for another model?**
+**Your GPU looks idle. Your next model won’t fit. Where did the VRAM go?**
 
-Pulse is a Windows 11 x64 desktop monitor for people running local AI, rendering and everyday apps on the same machine. Pick a GPU to see the processes using it. Check which ones are doing work right now and which are holding video memory between requests. Monitoring works offline as a standard user.
+Pulse puts the answer on your Windows 11 taskbar. Click the meters to see what’s holding memory, then pick a GPU to see which apps are working on it right now.
 
-[Download for Windows](https://github.com/dreamstack/Pulse/releases) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Get Pulse](#try-it) · [User guide](docs/USER_GUIDE.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-![Pulse showing per-process VRAM on two GPUs and a sample Ask Pulse conversation](docs/images/ask-pulse.png)
+![The Pulse dashboard with app names, per-GPU memory use and live activity](docs/images/theme-mint.png)
 
-*Example with synthetic readings and a simulated reply. Your dashboard uses live Windows data.*
+*These are screenshots of the Windows app using synthetic examples. The readings, model names and settings come from an isolated test profile.*
+
+## From taskbar to dashboard
+
+<table>
+<tr><th>On the taskbar</th><th>After one click</th></tr>
+<tr>
+<td width="50%" valign="top">
+
+<img alt="Pulse taskbar meters with two GPU memory bars, CPU and RAM" width="338" src="docs/images/taskbar.png">
+
+Pulse fits into a free spot on the main Windows taskbar. Two GPU memory bars, CPU and RAM stay in view while you work.
+
+Click anywhere on the strip to open the panel above it. Pick a card to see its biggest VRAM users, or choose **Open dashboard** for every process.
+
+Click outside or press Escape to dismiss.
+
+</td>
+<td width="50%"><img alt="Expanded taskbar panel with VRAM history, temperature, the three largest users and the Open dashboard button" width="368" src="docs/images/taskbar-open.png"></td>
+</tr>
+</table>
+
+## Pick a card. See its apps.
+
+In this example, Ollama holds 38 GiB on the PRO 6000. **Active engines only** narrows the list to processes doing measured work. Switch to the RTX 3080 to inspect that card separately.
+
+![GPU tab with the PRO 6000 selected, five active apps and five minutes of memory history](docs/images/gpu.png)
+
+## See what’s still loaded
+
+**AI models** lists running Ollama sessions and their reported VRAM. Select one to unload it after confirmation. The weights stay on disk. Pulse keeps model names separate from GPU measurements when the provider cannot verify placement.
+
+![AI models showing three running sample models and the selected model’s unload control](docs/images/models.png)
+
+## Ask about the numbers
+
+Press **Ctrl+J**, choose **+ Snapshot** and edit the readings before sharing. Try *Which GPU has room for another model?*
+
+![Ask Pulse beside the dashboard with a simulated LM Studio reply](docs/images/ask-pulse.png)
+
+## Make it yours
+
+Keep Pulse in the taskbar, switch to a floating widget, adjust the sampling interval or set a VRAM warning for each GPU. Choose frosted glass, high contrast or a custom accent.
+
+![Settings with all ten palettes, appearance controls, taskbar options and per-GPU warnings](docs/images/settings.png)
+
+### Ten palettes, one workload
+
+Select a screenshot to view it at full size.
+
+| Mint | Lagoon |
+| :---: | :---: |
+| [![Mint dashboard](docs/images/theme-mint.png)](docs/images/theme-mint.png) | [![Lagoon dashboard](docs/images/theme-lagoon.png)](docs/images/theme-lagoon.png) |
+
+| Sky | Iris |
+| :---: | :---: |
+| [![Sky dashboard](docs/images/theme-sky.png)](docs/images/theme-sky.png) | [![Iris dashboard](docs/images/theme-iris.png)](docs/images/theme-iris.png) |
+
+| Orchid | Rose |
+| :---: | :---: |
+| [![Orchid dashboard](docs/images/theme-orchid.png)](docs/images/theme-orchid.png) | [![Rose dashboard](docs/images/theme-rose.png)](docs/images/theme-rose.png) |
+
+| Coral | Amber |
+| :---: | :---: |
+| [![Coral dashboard](docs/images/theme-coral.png)](docs/images/theme-coral.png) | [![Amber dashboard](docs/images/theme-amber.png)](docs/images/theme-amber.png) |
+
+| Citrus | Frost |
+| :---: | :---: |
+| [![Citrus dashboard](docs/images/theme-citrus.png)](docs/images/theme-citrus.png) | [![Frost dashboard](docs/images/theme-frost.png)](docs/images/theme-frost.png) |
 
 ## Try it
 
-1. Choose the **MSI** for a per-user install, or extract the entire **ZIP** and open **Pulse.exe**. Both builds include the .NET runtime. Check the matching SHA-256 file before opening. These preview builds are unsigned.
+1. From [GitHub Releases](https://github.com/dreamstack/Pulse/releases), choose the **MSI** for a per-user install, or extract the entire **ZIP** and open **Pulse.exe**. Both builds include the .NET runtime. Check the matching SHA-256 file before opening. These preview builds are unsigned.
 2. In **Overview**, sort by VRAM. Open **GPU**, select a card and toggle **Active engines only**. A model can hold several GiB between requests while the engine sits idle.
 3. Press **Ctrl+J** or click **Ask Pulse**. Choose a provider, ask a question and use **+ Snapshot** to review and edit the measurements you want to include.
 4. Close the dashboard to keep the taskbar meters. Choose **Settings → Launch at sign-in** to start them automatically. **Settings → Exit Pulse** stops monitoring.

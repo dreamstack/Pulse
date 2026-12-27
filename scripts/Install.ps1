@@ -9,8 +9,8 @@ $dest=Join-Path ([Environment]::GetFolderPath('LocalApplicationData')) 'Programs
 $exe=Join-Path $dest 'Pulse.exe'
 $shortcut=Join-Path ([Environment]::GetFolderPath('Programs')) 'Pulse.lnk'
 $runKey='HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-$product='{1191A75A-5D87-4C26-85B7-9836599323C1}'
-$previous='{9C7881AD-EC56-4864-A499-32CDBDFCF0C6}'
+$product='{AC716094-CC89-470F-BFC4-D7E98C78FA50}'
+$previous='{1191A75A-5D87-4C26-85B7-9836599323C1}'
 $startup='"'+$exe+'" --startup'
 function Get-PulseStartup { (Get-ItemProperty -LiteralPath $runKey -Name Pulse -ErrorAction SilentlyContinue).Pulse }
 function Get-PulseProductState([string]$code=$product) {
@@ -22,11 +22,12 @@ if((Get-FileHash -LiteralPath $msi).Hash -ne $expected){throw 'MSI checksum mism
 $state=Get-PulseProductState
 if($Update -and ($VerifyOnly -or $MigrateStartup)){throw 'Use -Update on its own to preserve existing startup preferences.'}
 if($Update -and $state -ne 5){
+    if((Get-PulseProductState $previous) -ne 5){$previous='{9C7881AD-EC56-4864-A499-32CDBDFCF0C6}'}
     if((Get-PulseProductState $previous) -ne 5){$previous='{1079DB87-B5F2-4AF4-9B99-FCF5DD8719A6}'}
     if((Get-PulseProductState $previous) -ne 5){$previous='{CD045854-6E30-4BEA-90BF-5ADEE97F9BF2}'}
     if((Get-PulseProductState $previous) -ne 5){$previous='{4DB65826-6639-43AA-87AF-550713B03C19}'}
     if((Get-PulseProductState $previous) -ne 5){$previous='{7A95617E-239C-43BB-9478-9A721A041932}'}
-    if($state -ne -1 -or (Get-PulseProductState $previous) -ne 5){throw 'Only an installed copy of Pulse 1.0.0, 1.1.0, 1.2.0, 1.2.1 or 1.2.2 can be updated.'}
+    if($state -ne -1 -or (Get-PulseProductState $previous) -ne 5){throw 'Only an installed copy of Pulse 1.0.0, 1.1.0, 1.2.0, 1.2.1, 1.2.2 or 1.3.0 can be updated.'}
     if(Get-Process -Name Pulse -ErrorAction SilentlyContinue){throw 'Exit Pulse from Settings first.'}
     $location=(Get-ItemPropertyValue -LiteralPath 'HKCU:\Software\Pulse\Setup' -Name Location).TrimEnd('\')
     if($location -ne $dest -or (Get-Item -LiteralPath $dest).LinkType -or

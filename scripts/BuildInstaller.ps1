@@ -58,8 +58,8 @@ try {
     }
     Invoke-InstallerMethod $summary Persist
     Add-InstallerTable Property 'Property|Value' 's72|l0' Property @(
-        'ProductName|Pulse','ProductVersion|1.3.0','Manufacturer|Pulse','ProductLanguage|1033',
-        'ProductCode|{1191A75A-5D87-4C26-85B7-9836599323C1}',
+        'ProductName|Pulse','ProductVersion|1.3.1','Manufacturer|Pulse','ProductLanguage|1033',
+        'ProductCode|{AC716094-CC89-470F-BFC4-D7E98C78FA50}',
         'REINSTALLMODE|amus',
         'UpgradeCode|{0D105838-A79A-456A-84EE-88164CD66CBE}',
         'SecureCustomProperties|OLDPULSE;NEWPULSE;PULSESTART;UPDATING',
@@ -73,8 +73,8 @@ try {
     # Windows Installer removes the identified previous version within the same
     # rollback transaction as the new files. Never remove unrelated products.
     Add-InstallerTable Upgrade 'UpgradeCode|VersionMin|VersionMax|Language|Attributes|Remove|ActionProperty' 's38|S20|S20|S255|i4|S255|s72' 'UpgradeCode|VersionMin|VersionMax|Language|Attributes' @(
-        '{0D105838-A79A-456A-84EE-88164CD66CBE}|1.0.0|1.3.0||256||OLDPULSE',
-        '{0D105838-A79A-456A-84EE-88164CD66CBE}|1.3.0|||258||NEWPULSE'
+        '{0D105838-A79A-456A-84EE-88164CD66CBE}|1.0.0|1.3.1||256||OLDPULSE',
+        '{0D105838-A79A-456A-84EE-88164CD66CBE}|1.3.1|||258||NEWPULSE'
     )
     Add-InstallerTable Feature 'Feature|Feature_Parent|Title|Description|Display|Level|Directory_|Attributes' 's38|S38|L64|L255|I2|i2|S72|i2' Feature @(
         'Pulse||Pulse|Local Windows monitor|1|1|INSTALLDIR|8'

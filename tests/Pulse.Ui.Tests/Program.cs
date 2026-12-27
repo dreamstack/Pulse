@@ -18,6 +18,11 @@ static class Program
         var app=new Application {ShutdownMode=ShutdownMode.OnExplicitShutdown};
         Dashboard.InstallTheme();
         if(args is ["tray"])return TrayCheck.Run(app);
+        if(args is ["gallery"])
+        {
+            app.Dispatcher.InvokeAsync(async()=>app.Shutdown(await UiChecks.CaptureGallery()));
+            return app.Run();
+        }
         app.Dispatcher.InvokeAsync(async()=>app.Shutdown(await Checks.RunAsync(typeof(Program).Assembly)));
         return app.Run();
     }
