@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "cases": [
+    {
+      "id": "A01",
+      "suite": "Unit",
+      "exercise": "Load dashboard.json and change sort and minimum size.",
+      "expected": "A shows Ollama first, disk sort puts ComfyUI first, minimum 100 GB leaves ComfyUI and Unreal Engine. Clear restores default."
+    },
+    {
+      "id": "A02",
+      "suite": "Unit",
+      "exercise": "Reverse numeric sort, add unknowns, tied names and multiple PIDs.",
+      "expected": "Unknown stays last, tie order is stable and an installation is counted once. Search and GPU filters compose."
+    },
+    {
+      "id": "A03",
+      "suite": "Unit",
+      "exercise": "Swap device enumeration order and include shared resources, missing counters and a sentinel.",
+      "expected": "Adapter A shows 32 GiB free. B ranks Blender then Chrome. Device totals remain independent. No false zero or enormous sentinel value."
+    },
+    {
+      "id": "A04",
+      "suite": "Unit",
+      "exercise": "Replay zero interval, counter reset, resume, stale samples and high combined engine activity.",
+      "expected": "No divide-by-zero, impossible utilization or fabricated chart line. Gaps and stale readings have labels."
+    },
+    {
+      "id": "A05",
+      "suite": "Unit",
+      "exercise": "Replay the cleanup boundaryCases and toggle the threshold, alerts and units.",
+      "expected": "Equality and one byte below are quiet. One byte above warns. Disabling hides the warning. Manual review remains available."
+    },
+    {
+      "id": "A06",
+      "suite": "Unit",
+      "exercise": "Apply cleanup.json from a fresh scan through selection and rescan.",
+      "expected": "Start empty. Show 18.6 GB tracked, 8.6 GB over, 15 GB eligible, 12.6 GB selected and 3.6 GB locked. After success 6 GB remains and warning clears."
+    },
+    {
+      "id": "A07",
+      "suite": "Unit",
+      "exercise": "Simulate partial scans, one failed move, cancellation during scan and confirmed action submitted twice.",
+      "expected": "A partial result cannot falsely clear the warning. Only one action runs. Counts match actual outcomes and a later scan reconciles them."
+    },
+    {
+      "id": "A08",
+      "suite": "Unit",
+      "exercise": "Use storage.json to test totals, aliases, size filters and selection after a sort.",
+      "expected": "1.4 TB used. Aliases count once at 6,144 bytes total. Above 20 GB selects the three expected rows. Selection follows file identity."
+    },
+    {
+      "id": "A09",
+      "suite": "Unit",
+      "exercise": "Inject PID reuse, pointer-down reorder, unknown owner, critical, protected, self and foreign targets.",
+      "expected": "No action is issued for ineligible or changed identities. A group cannot silently end other members."
+    },
+    {
+      "id": "A10",
+      "suite": "Unit",
+      "exercise": "Mock a busy or offline model server, concurrent model exit, successful unload and a rejected request.",
+      "expected": "Only the intended model is targeted. No deleted files, external calls or invented memory breakdown. Success requires a fresh list."
+    },
+    {
+      "id": "A11",
+      "suite": "Unit",
+      "exercise": "Try old and corrupt settings, an orphan monitor, rescaled display, startup denied and invalid threshold.",
+      "expected": "Settings recover safely, bounds stay visible, alerts persist and sign-in stays opt-in. No real profile is changed."
+    },
+    {
+      "id": "A12",
+      "suite": "Unit",
+      "exercise": "Test duplicate detection with equal sizes, distinct bytes, equal content and aliases. Simulate move conflicts.",
+      "expected": "Only distinct identical files count. No forced overwrite, automatic removal, or mutation of a managed model."
+    },
+    {
+      "id": "A13",
+      "suite": "Unit",
+      "exercise": "Inject file age, changed identity, protected root, excluded recovery file, unsupported recycle and interrupted actions.",
+      "expected": "Skip every unsafe candidate. No permanent-delete fallback, successful false report or directory-wide deletion."
+    },
+    {
+      "id": "A14",
+      "suite": "Unit",
+      "exercise": "Simulate high and low VRAM readings, missing temperature, unavailable power and a provider restart.",
+      "expected": "Only one notification per crossing, separate per device. Re-arm below the reset point. No false Temp notification."
+    },
+    {
+      "id": "W01",
+      "suite": "Windows",
+      "exercise": "Sample live CPU, RAM, process I/O and at least one adapter under the current user. Compare timestamped observations with Windows.",
+      "expected": "Source, units, stable identity and trend make sense. Record discrepancies, permissions and sampling windows without exporting private process lists."
+    },
+    {
+      "id": "W02",
+      "suite": "Windows",
+      "exercise": "Launch an owned harmless helper. Test graceful close, explicit immediate End, exited PID and access denied via injected failure.",
+      "expected": "Only the registered child can be stopped. Exit is observed. Handle count stabilizes. Never use the user's software."
+    },
+    {
+      "id": "W03",
+      "suite": "Windows",
+      "exercise": "Enumerate a generated tree with spaces, Unicode, long paths, empty files, hard links, unavailable paths and a loop fixture.",
+      "expected": "No traversal outside the root. No double count. Cancellation returns promptly. Handle unsupported link creation in a separate double and report the gap."
+    },
+    {
+      "id": "W04",
+      "suite": "Windows",
+      "exercise": "In an isolated disposable Windows test profile, recycle a tiny owned fixture and confirm its exact Recycle Bin item. Inject full or unavailable recycle conditions.",
+      "expected": "Only the test file moves. No bin emptying, overwrite or permanent fallback. Skip real recycle if isolation or safety cannot be verified."
+    },
+    {
+      "id": "W05",
+      "suite": "Windows",
+      "exercise": "Use an owned locked file and replace another after preview, then simulate a parent swap. Cancel an eligible move and try an existing destination.",
+      "expected": "Outdated, locked and escaped items survive. No file outside the manifest changes. The partial report and refreshed totals agree."
+    },
+    {
+      "id": "W06",
+      "suite": "Windows",
+      "exercise": "Exercise Ollama through a local stub for listing, unload, busy, timeout and redirects. Test offline model inventory with small fixture roots.",
+      "expected": "Verify method, target, keep_alive zero and refresh. Disallow redirects and external traffic. No real model unload. Missing provider leaves the app usable."
+    },
+    {
+      "id": "W07",
+      "suite": "Windows",
+      "exercise": "Inspect installed app inventory read-only. Use fakes for startup, Windows Settings navigation and uninstall handoff.",
+      "expected": "No real registry writes in tests, arbitrary uninstall commands or elevated helper. On-disk estimate is traceable and cannot include an unrelated root."
+    },
+    {
+      "id": "U01",
+      "suite": "UI",
+      "exercise": "Capture normal and warning overviews. Exercise keyboard navigation, search, columns, reset, missing readings and row expansion.",
+      "expected": "Native controls work, mint order indicator is visible, End has the correct accessible name and focus remains stable on refresh."
+    },
+    {
+      "id": "U02",
+      "suite": "UI",
+      "exercise": "Drag, resize, pin, collapse and expand the same widget over a test window. Change opacity, monitor and DPI, then relaunch.",
+      "expected": "One window remembers state and stays above an ordinary window while pinned. It remains recoverable after a display disappears."
+    },
+    {
+      "id": "U03",
+      "suite": "UI",
+      "exercise": "Close the dashboard, reopen it from the widget, launch a second instance, then use tray Exit.",
+      "expected": "One process and widget remain until Exit. No duplicate sampler or window. Tray, timers and child resources are released."
+    },
+    {
+      "id": "U04",
+      "suite": "UI",
+      "exercise": "Open Temp from each warning surface. Change and persist the threshold. Deselect all, select the two sample categories, cancel, then confirm against the fake adapter.",
+      "expected": "All routes open one panel. Review is disabled for an empty plan. Locked items cannot be selected. No changes on cancel. Alert disappears only after a valid rescan."
+    },
+    {
+      "id": "U05",
+      "suite": "UI",
+      "exercise": "Drill into treemap and breadcrumbs, filter files, inspect selection, open model and GPU tabs and exercise provider absence.",
+      "expected": "File list, device scope and enabled actions follow selections. Unknowns have explanations. Every visible command works or explains why disabled."
+    },
+    {
+      "id": "U06",
+      "suite": "UI",
+      "exercise": "Compare five reference states at 100%, 150% and 200% scale. Include a 1366 × 768 work area and a large display.",
+      "expected": "No clipping, inaccessible confirmation, focus theft or overlapping text. Capture only synthetic Pulse UI. Record any emulated versus physical display tests."
+    },
+    {
+      "id": "H01",
+      "suite": "Hardware",
+      "exercise": "On a Windows GPU host compare busy and idle process readings and temperature with available independent read-only tools.",
+      "expected": "Document adapter ID, driver, sample times and direction of change. Investigate material mismatches. Do not require the process sum to equal the device total."
+    },
+    {
+      "id": "H02",
+      "suite": "Hardware",
+      "exercise": "With two physical GPUs, change selection and observe a workload on each. Test loss or absence of one via simulated enumeration.",
+      "expected": "No cross-assignment. A fixture cannot pass the physical check. Record blocked if the second card or workload is missing."
+    },
+    {
+      "id": "H03",
+      "suite": "Hardware",
+      "exercise": "If a local Ollama service is already active, perform a read-only running-model check.",
+      "expected": "List agrees with the local service and no generation, model load or unload occurs. Record unavailable live verification separately from the stub."
+    },
+    {
+      "id": "P01",
+      "suite": "Performance",
+      "exercise": "Measure cold launch, five-minute idle resource usage and a long bounded-history run. Repeat opening and closing the dashboard 30 times.",
+      "expected": "Report time, normalized CPU, private bytes and handles against section 2. No sustained leak or duplicate sampling. Investigate regressions and rerun."
+    },
+    {
+      "id": "P02",
+      "suite": "Performance",
+      "exercise": "Use a generated metadata set of 100,000 files. Filter, scroll, update GPU data and cancel a scan during work.",
+      "expected": "No frozen UI. Progress and live samples continue. Target cancellation acknowledgment within 1 s. Record actual duration and data scale."
+    },
+    {
+      "id": "R01",
+      "suite": "Release",
+      "exercise": "Perform clean restore, Release build, tests, self-contained publish and inspect contents.",
+      "expected": "No unaddressed build or test errors, sample data, developer files, credentials or missing runtime assets. Log versions and counts."
+    },
+    {
+      "id": "R02",
+      "suite": "Release",
+      "exercise": "Extract the published ZIP into a new directory containing spaces. Verify SHA-256. Run offline as a standard user on Windows x64.",
+      "expected": "The extracted app opens, updates live readings, restores from widget and exits cleanly. Record signing state and exact paths. No SDK needed at runtime."
+    }
+  ]
+}

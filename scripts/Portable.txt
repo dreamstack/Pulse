@@ -1,0 +1,23 @@
+Pulse for Windows 11 x64
+Version 1.3.0 • Unsigned • https://github.com/dreamstack/Pulse
+
+For the ZIP, extract all files together. For the per-user Windows installation, start Pulse from the Start menu.
+The dashboard opens at 1280 × 720. Drag an edge or corner to resize between 854 × 480 and 1280 × 1280 screen pixels. The available work area takes priority. Maximize fills your display and Restore returns to the previous window size.
+Settings > Launch at sign-in starts the meters without opening the dashboard. Leave Keep running on close enabled. Pulse restores the meters after unlock, sleep or Explorer restart. Exit Pulse stops monitoring until the next manual launch or sign-in.
+Gray locks disable End and Close gracefully for Windows, graphics and other protected processes. Hover for the reason. Expand a mixed group to review individual processes.
+Extra cleanup folders are optional. Pulse already checks app and Windows temporary files. Add only temporary files an app can recreate. Temporary files always require review. AI model libraries are read-only.
+Storage > Recycle Bin shows the total size and item count across drives. Click to open the Windows Recycle Bin. Settings > Recycle Bin offers an optional timer, off by default. Confirming it authorizes permanent deletion after 1 to 3,650 full days in the Bin. Pulse checks about a minute after startup or enabling, then hourly while running. Only individual verified files on local fixed drives qualify. Existing files are excluded unless explicitly included. Folders are skipped. Windows may remove items sooner. Turn off the timer before exiting if you do not want it to resume next time.
+Overview labels a GPU Active only when Windows measures process engine activity. If several GPUs are active, their percentages appear together. VRAM or Most VRAM identifies resident memory. Idle and Activity unknown distinguish a zero reading from a missing counter. Hover for every adapter. On GPU, select a card and check Active engines only for current work.
+Settings > Appearance offers ten palettes, a custom accent, frosted glass and high contrast. Storage > Start scan maps the selected drive. Choosing Folder starts a smaller scan immediately.
+Pulse draws live meters over free space on the main Windows taskbar. Click to expand, then choose Open dashboard. Click outside or press Escape to dismiss. Right-click the meters for dashboard, Settings and Exit. The strip yields to full-screen apps and cannot occupy a crowded taskbar. Launching Pulse again restores the dashboard.
+Settings > Floating widget restores desktop mode. Extra tray icon is optional and off by default. AI models shows process VRAM per GPU separately from Ollama model information. An active model selection or file size cannot establish the memory used on a particular GPU.
+To remove Pulse, disable Launch at sign-in if enabled and exit. For the installed copy, use Windows Settings > Apps > Installed apps. For the ZIP, remove the extracted folder.
+
+Privacy
+Pulse reads Windows counters and local directories. Ask Pulse (Ctrl+J) checks local Ollama and LM Studio servers on ports 11434 and 1234. Local chat may load a model. ChatGPT via Codex sends reviewed requests to OpenAI. Browser options copy reviewed text for you to paste into Claude or ChatGPT. Check any attached snapshot before sharing. No cloud login, analytics or external service is required. The local profile under %LOCALAPPDATA%\Pulse contains settings, opted-in folder names and bounded diagnostics. Exit and rename the profile to reset. Restore its old name while Pulse is closed to undo.
+
+Careful use
+Immediate End risks unsaved work. Model unload interrupts active work. Review files individually. Only confirmed eligible files are sent to the Shell Recycle Bin. NTFS staging temporarily moves each approved identity into an adjacent .Pulse-review- folder. Restore from the Recycle Bin, allow Windows to recreate the folder and move the restored file up one folder. For interrupted operations inspect that folder before retrying. Moving to the Bin need not free space. A failed recycle operation never falls back to permanent deletion.
+
+Notices
+The Microsoft .NET and Windows Desktop runtime notices and licenses are included alongside this file. Windows, NVIDIA and Ollama components remain the property of their respective owners. No GPU drivers, model weights, or third-party application icons are distributed. Pulse is available under the MIT License. See Pulse-license.txt.

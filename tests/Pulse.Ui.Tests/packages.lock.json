@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "Pulse": {
+        "type": "Project",
+        "dependencies": {
+          "Pulse.Core": "[1.0.0, )",
+          "Pulse.Integrations": "[1.0.0, )",
+          "Pulse.Storage": "[1.0.0, )",
+          "Pulse.Windows": "[1.0.0, )"
+        }
+      },
+      "pulse.core": {
+        "type": "Project"
+      },
+      "pulse.integrations": {
+        "type": "Project",
+        "dependencies": {
+          "Pulse.Core": "[1.0.0, )"
+        }
+      },
+      "pulse.storage": {
+        "type": "Project",
+        "dependencies": {
+          "Pulse.Core": "[1.0.0, )"
+        }
+      },
+      "pulse.testhost": {
+        "type": "Project",
+        "dependencies": {
+          "Pulse": "[1.0.0, )",
+          "Pulse.Core": "[1.0.0, )",
+          "Pulse.Integrations": "[1.0.0, )",
+          "Pulse.Storage": "[1.0.0, )",
+          "Pulse.Windows": "[1.0.0, )"
+        }
+      },
+      "pulse.windows": {
+        "type": "Project",
+        "dependencies": {
+          "Pulse.Core": "[1.0.0, )"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Pulse.Core/Pulse.Core.csproj" />
+    <ProjectReference Include="../../src/Pulse.Storage/Pulse.Storage.csproj" />
+    <ProjectReference Include="../../src/Pulse.Integrations/Pulse.Integrations.csproj" />
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <Compile Include="../Checks.cs" Link="Checks.cs"/>
+    <None Include="../fixtures/*.json" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Compile Include="../Fixtures.cs" Link="Fixtures.cs" />
+  </ItemGroup>
+</Project>
+

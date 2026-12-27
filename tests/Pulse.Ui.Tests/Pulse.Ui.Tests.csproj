@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <OutputType>Exe</OutputType>
+    <ApplicationManifest>../../src/Pulse.App/app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <ProjectReference Include="../../src/Pulse.App/Pulse.App.csproj" />
+    <ProjectReference Include="../../src/Pulse.Core/Pulse.Core.csproj" />
+    <ProjectReference Include="../../tests/Pulse.TestHost/Pulse.TestHost.csproj" />
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+    <None Include="../fixtures/*.json" Link="fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

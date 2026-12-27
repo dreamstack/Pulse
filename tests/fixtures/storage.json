@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "volume": "demo-volume",
+  "totalBytes": 2000000000000,
+  "freeBytes": 600000000000,
+  "groups": [
+    {
+      "name": "AI models",
+      "allocatedBytes": 760000000000
+    },
+    {
+      "name": "Projects",
+      "allocatedBytes": 340000000000
+    },
+    {
+      "name": "Apps",
+      "allocatedBytes": 140000000000
+    },
+    {
+      "name": "Cache",
+      "allocatedBytes": 160000000000
+    }
+  ],
+  "largestSample": [
+    {
+      "id": "sample-0",
+      "name": "studio-llm.gguf",
+      "category": "AI models",
+      "bytes": 42000000000
+    },
+    {
+      "id": "sample-1",
+      "name": "courtyard.blend",
+      "category": "Projects",
+      "bytes": 28000000000
+    },
+    {
+      "id": "sample-2",
+      "name": "render-04.mov",
+      "category": "Projects",
+      "bytes": 24000000000
+    },
+    {
+      "id": "sample-3",
+      "name": "preview-cache.bin",
+      "category": "Cache",
+      "bytes": 18000000000
+    },
+    {
+      "id": "sample-4",
+      "name": "depth.safetensors",
+      "category": "AI models",
+      "bytes": 12000000000
+    }
+  ],
+  "expectedGreaterThan20GB": [
+    "studio-llm.gguf",
+    "courtyard.blend",
+    "render-04.mov"
+  ],
+  "aliasSample": [
+    {
+      "name": "a",
+      "fileId": "same",
+      "allocatedBytes": 4096
+    },
+    {
+      "name": "b",
+      "fileId": "same",
+      "allocatedBytes": 4096
+    },
+    {
+      "name": "c",
+      "fileId": "other",
+      "allocatedBytes": 2048
+    }
+  ],
+  "expectedUniqueAllocatedBytes": 6144,
+  "notes": "The five files are a subset. All names are fictional. Do not resolve against the local file system."
+}

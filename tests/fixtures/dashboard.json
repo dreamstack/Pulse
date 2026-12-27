@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "scope": "adapter-A",
+  "adapters": [
+    {
+      "key": "adapter-A",
+      "name": "RTX PRO 6000",
+      "capacityBytes": 103079215104,
+      "usedBytes": 68719476736,
+      "temperatureC": 63,
+      "utilizationPercent": 72
+    },
+    {
+      "key": "adapter-B",
+      "name": "RTX 3080",
+      "capacityBytes": 10737418240,
+      "usedBytes": 3221225472,
+      "temperatureC": 51,
+      "utilizationPercent": 12
+    }
+  ],
+  "system": {
+    "cpuPercent": 24,
+    "ramUsedBytes": 51539607552,
+    "ramCapacityBytes": 137438953472
+  },
+  "processes": [
+    {
+      "fakeIdentity": "fixture-0",
+      "name": "Ollama",
+      "dedicatedBytesByAdapter": {
+        "adapter-A": 40802189312,
+        "adapter-B": 0
+      },
+      "gpuPercentA": 42,
+      "cpuPercent": 4,
+      "workingSetBytes": 12884901888,
+      "attributedBytes": 84000000000
+    },
+    {
+      "fakeIdentity": "fixture-1",
+      "name": "ComfyUI",
+      "dedicatedBytesByAdapter": {
+        "adapter-A": 12884901888,
+        "adapter-B": 0
+      },
+      "gpuPercentA": 16,
+      "cpuPercent": 6,
+      "workingSetBytes": 8589934592,
+      "attributedBytes": 220000000000
+    },
+    {
+      "fakeIdentity": "fixture-2",
+      "name": "Unreal Engine",
+      "dedicatedBytesByAdapter": {
+        "adapter-A": 8589934592,
+        "adapter-B": 0
+      },
+      "gpuPercentA": 8,
+      "cpuPercent": 7,
+      "workingSetBytes": 15032385536,
+      "attributedBytes": 156000000000
+    },
+    {
+      "fakeIdentity": "fixture-3",
+      "name": "Blender",
+      "dedicatedBytesByAdapter": {
+        "adapter-A": 4294967296,
+        "adapter-B": 2147483648
+      },
+      "gpuPercentA": 4,
+      "cpuPercent": 5,
+      "workingSetBytes": 6442450944,
+      "attributedBytes": 12000000000
+    },
+    {
+      "fakeIdentity": "fixture-4",
+      "name": "Chrome",
+      "dedicatedBytesByAdapter": {
+        "adapter-A": 2147483648,
+        "adapter-B": 1073741824
+      },
+      "gpuPercentA": 2,
+      "cpuPercent": 2,
+      "workingSetBytes": 4294967296,
+      "attributedBytes": 8000000000
+    }
+  ],
+  "expected": {
+    "vramDescA": [
+      "Ollama",
+      "ComfyUI",
+      "Unreal Engine",
+      "Blender",
+      "Chrome"
+    ],
+    "topThreeA": [
+      "Ollama",
+      "ComfyUI",
+      "Unreal Engine"
+    ],
+    "topTwoB": [
+      "Blender",
+      "Chrome"
+    ],
+    "onDiskDesc": [
+      "ComfyUI",
+      "Unreal Engine",
+      "Ollama",
+      "Blender",
+      "Chrome"
+    ],
+    "min100GB": [
+      "ComfyUI",
+      "Unreal Engine"
+    ],
+    "freeBytesA": 34359738368
+  },
+  "reuseScenario": {
+    "observed": [
+      "fixture-P",
+      "epoch-1"
+    ],
+    "atClick": [
+      "fixture-P",
+      "epoch-2"
+    ],
+    "expectedAction": "refuse"
+  }
+}

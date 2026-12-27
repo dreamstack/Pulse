@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "thresholdBytes": 10000000000,
+  "enabled": true,
+  "categories": [
+    {
+      "id": "app",
+      "name": "App temp files",
+      "bytes": 8200000000,
+      "eligible": true
+    },
+    {
+      "id": "os",
+      "name": "Windows temp files",
+      "bytes": 4400000000,
+      "eligible": true
+    },
+    {
+      "id": "setup",
+      "name": "Old setup files",
+      "bytes": 2400000000,
+      "eligible": true
+    },
+    {
+      "id": "locked",
+      "name": "Files in use",
+      "bytes": 3600000000,
+      "eligible": false
+    }
+  ],
+  "freshSelection": [],
+  "afterUserSelects": [
+    "app",
+    "os"
+  ],
+  "expected": {
+    "totalBytes": 18600000000,
+    "excessBytes": 8600000000,
+    "selectedBytes": 12600000000,
+    "eligibleBytes": 15000000000,
+    "skippedBytes": 3600000000,
+    "remainingAfterBothMovedBytes": 6000000000,
+    "alertAfterCompleteRescan": false
+  },
+  "boundaryCases": [
+    {
+      "bytes": 9999999999,
+      "enabled": true,
+      "complete": true,
+      "expectAlert": false
+    },
+    {
+      "bytes": 10000000000,
+      "enabled": true,
+      "complete": true,
+      "expectAlert": false
+    },
+    {
+      "bytes": 10000000001,
+      "enabled": true,
+      "complete": true,
+      "expectAlert": true
+    },
+    {
+      "bytes": 18600000000,
+      "enabled": false,
+      "complete": true,
+      "expectAlert": false
+    }
+  ],
+  "partialCase": {
+    "previousAlert": true,
+    "bytes": 6000000000,
+    "complete": false,
+    "keepWarningWithStaleLabel": true
+  },
+  "notes": "These are synthetic metadata values. Never allocate gigabytes or use real user files to test them."
+}

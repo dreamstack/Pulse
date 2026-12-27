@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:app="clr-namespace:Pulse.App">
+ <app:SizeConverter x:Key="Size"/>
+ <app:AgeConverter x:Key="Age"/>
+ <DataTemplate x:Key="StorageFile">
+  <Grid Height="38" ToolTip="{Binding Path}">
+   <Grid.ColumnDefinitions>
+    <ColumnDefinition Width="34"/><ColumnDefinition Width="1.3*"/><ColumnDefinition Width="1.1*"/>
+    <ColumnDefinition Width="115"/><ColumnDefinition Width="115"/>
+   </Grid.ColumnDefinitions>
+   <CheckBox Focusable="False" IsHitTestVisible="False" VerticalAlignment="Center"
+      IsChecked="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, Mode=OneWay}"/>
+   <StackPanel Orientation="Horizontal" Grid.Column="1" ClipToBounds="True">
+    <TextBlock FontFamily="Segoe Fluent Icons" Foreground="{DynamicResource Pulse.Mint}" Text="&#xE8A5;" FontSize="18" VerticalAlignment="Center" Margin="0,0,12,0"/>
+    <TextBlock Text="{Binding Name}" VerticalAlignment="Center" FontSize="15"/>
+   </StackPanel>
+   <TextBlock Grid.Column="2" Text="{Binding Folder}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+   <TextBlock Grid.Column="3" Text="{Binding Allocated,Converter={StaticResource Size}}" Foreground="{DynamicResource Pulse.Muted}" TextAlignment="Right" VerticalAlignment="Center"/>
+   <TextBlock Grid.Column="4" Text="{Binding Length,Converter={StaticResource Size}}" FontWeight="SemiBold" TextAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"/>
+  </Grid>
+ </DataTemplate>
+ <DataTemplate x:Key="TemporaryFile">
+  <StackPanel Margin="5">
+   <TextBlock Text="{Binding Path}" TextWrapping="Wrap"/>
+   <TextBlock Foreground="{DynamicResource Pulse.Muted}" TextWrapping="Wrap">
+    <Run Text="{Binding Modified,Converter={StaticResource Age},Mode=OneWay}"/>  ·  <Run Text="{Binding Modified,StringFormat={}{0:g},Mode=OneWay}"/>  ·     <Run Text="{Binding Length,Converter={StaticResource Size},Mode=OneWay}"/>
+    <Run Text="{Binding Refusal,TargetNullValue=Eligible,Mode=OneWay}"/>
+   </TextBlock>
+  </StackPanel>
+ </DataTemplate>
+</ResourceDictionary>
+

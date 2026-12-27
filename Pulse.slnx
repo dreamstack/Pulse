@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="src/Pulse.Core/Pulse.Core.csproj" />
+  <Project Path="src/Pulse.Windows/Pulse.Windows.csproj" />
+  <Project Path="src/Pulse.Storage/Pulse.Storage.csproj" />
+  <Project Path="src/Pulse.Integrations/Pulse.Integrations.csproj" />
+  <Project Path="src/Pulse.App/Pulse.App.csproj" />
+  <Project Path="tests/Pulse.Core.Tests/Pulse.Core.Tests.csproj" />
+  <Project Path="tests/Pulse.Windows.Tests/Pulse.Windows.Tests.csproj" />
+  <Project Path="tests/Pulse.Ui.Tests/Pulse.Ui.Tests.csproj" />
+  <Project Path="tests/Pulse.TestHost/Pulse.TestHost.csproj" />
+</Solution>
