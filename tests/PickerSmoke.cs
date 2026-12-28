@@ -25,17 +25,18 @@ internal static class PickerSmoke
             root.Children.Add(Ui.Card(panel));
             var table=new GpuProcesses();table.Update(frame,cards[1],false);
             root.Children.Add(Ui.Card(table));
+            void Pump()=>app.Dispatcher.Invoke(()=>{},System.Windows.Threading.DispatcherPriority.ApplicationIdle);
             var w=new Window{Content=root,Background=(Brush)app.FindResource("Pulse.Background"),SizeToContent=SizeToContent.WidthAndHeight,WindowStyle=WindowStyle.None};
-            w.Show();w.UpdateLayout();
+            w.Show();w.UpdateLayout();Pump();
             var flags=BindingFlags.Instance|BindingFlags.NonPublic;
             var button=(Button)typeof(GpuPanel).GetField("ai",flags)!.GetValue(panel)!;
             typeof(GpuPanel).GetMethod("Pick",flags)!.Invoke(panel,[null,true,button]);
             var menu=(ContextMenu)typeof(GpuPanel).GetField("testMenu",flags)!.GetValue(panel)!;
-            menu.UpdateLayout();
+            Pump();menu.UpdateLayout();
             if(menu.Items.Count!=7 || ((MenuItem)menu.Items[5]).IsEnabled)throw new Exception("Eligibility");
             foreach(int i in new[]{3,4})
                 typeof(MenuItem).GetMethod("OnClick",flags)!.Invoke(menu.Items[i],null);
-            menu.UpdateLayout();
+            Pump();menu.UpdateLayout();
             var visual=new DrawingVisual();
             using(var dc=visual.RenderOpen())
             {
@@ -47,7 +48,7 @@ internal static class PickerSmoke
             var bmp=new RenderTargetBitmap(1150,430,96,96,PixelFormats.Pbgra32);bmp.Render(visual);
             var enc=new JpegBitmapEncoder{QualityLevel=88};enc.Frames.Add(BitmapFrame.Create(bmp));
             using(var file=File.Create("picker.jpg"))enc.Save(file);
-            menu.IsOpen=false;
+            menu.IsOpen=false;Pump();
             if(!Equals(button.Content,"2 GPUs selected"))throw new Exception("Multi select: "+button.Content);
             w.Close();
             return 0;

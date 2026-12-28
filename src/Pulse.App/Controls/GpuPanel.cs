@@ -212,12 +212,12 @@ internal sealed class GpuPanel : StackPanel
             item.IsCheckable=true;item.IsChecked=ok&&selected.Contains(key!);
             if(!inference){item.Tag="radio";continue;}
             item.Margin=new Thickness(10,0,0,0);item.StaysOpenOnClick=true;
-            item.IsChecked=ok && selected.Contains(key!);
-            item.Click+=(_,_)=>{
+            void OnToggle(object sender,RoutedEventArgs args){
                 if(!changed)selected.RemoveWhere(k=>frame.Adapters.Count(a=>a.StableId==k)!=1);
                 changed=true;foreach(var mode in modes)mode.IsChecked=false;
                 if(item.IsChecked)selected.Add(key!);else selected.Remove(key!);Summary();
-            };
+            }
+            item.Checked+=OnToggle; item.Unchecked+=OnToggle;
         }
         if(inference)menu.Items.Add(count);
         menu.PreviewKeyDown+=(_,e)=>{

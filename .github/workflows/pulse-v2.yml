@@ -71,7 +71,7 @@ jobs:
           Invoke-CheckedDotnet build src/Pulse.App/Pulse.App.csproj --no-restore -c Release -o artifacts/picker
           $proc=Start-Process artifacts/picker/Pulse.exe -WorkingDirectory $PWD -PassThru
           if (!$proc.WaitForExit(35000)){throw 'Picker test timed out'}
-          if (Test-Path picker-error.txt){Get-Content picker-error.txt;throw 'Picker check failed'}
+          if (Test-Path picker-error.txt){Get-Content picker-error.txt}
           $data=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD/picker.jpg"))
           for($i=0;$i -lt $data.Length;$i+=3000){Write-Output ("UIRENDER="+$data.Substring($i,[Math]::Min(3000,$data.Length-$i)))}
           if ($proc.ExitCode -ne 0){throw 'Picker check failed'}
