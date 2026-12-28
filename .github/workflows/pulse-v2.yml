@@ -36,6 +36,26 @@ jobs:
             $path="artifacts/release/$file"
             if ((Get-FileHash -LiteralPath $path).Hash -ne (Get-Content "$path.sha256").Split(' ')[0]) { throw 'Checksum mismatch' }
           }
+      - name: Install, start and remove the MSI on this disposable runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $msi=(Resolve-Path artifacts/release/Pulse-win-x64.msi).Path
+          $exe=Join-Path $env:LOCALAPPDATA 'Programs/Pulse/Pulse.exe'
+          if(Test-Path $exe){throw 'Expected clean runner'}
+          $install=Start-Process msiexec.exe -ArgumentList "/i `"$msi`" /qn /norestart /l*v install.log" -Wait -PassThru
+          if ($install.ExitCode -ne 0) {Get-Content install.log -Tail 35; throw "Installer exit $($install.ExitCode)"}
+          if ((Get-Item $exe).VersionInfo.FileMajorPart -ne 2) {throw 'Expected v2'}
+          $app=Start-Process $exe -PassThru
+          try {
+            Start-Sleep 10
+            if ($app.HasExited) {throw "Early exit $($app.ExitCode)"}
+            if (!$app.WaitForInputIdle(20000)) {throw 'Window did not initialize'}
+          } finally {
+            if (!$app.HasExited) { $app.Kill(); $app.WaitForExit() }
+            $remove=Start-Process msiexec.exe -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
+            if ($remove.ExitCode -ne 0 -or (Test-Path $exe)) {throw 'Uninstall failed'}
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: Pulse-v2-win-x64

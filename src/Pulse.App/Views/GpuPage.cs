@@ -23,7 +23,7 @@ internal sealed class GpuPage
     private readonly TextBlock[] ticks = Enumerable.Range(0, 5).Select(_ => Ui.Label("", 12, "Muted")).ToArray();
     private readonly TrendChart chart = new("Dedicated VRAM history in GiB", "Mint") { MinHeight = 112 };
     private readonly StackPanel modelRows = new();
-    private readonly GpuPanel routing = new();
+    private readonly GpuPanel routing;
     private readonly GpuProcesses processes = new();
     private Model[] models = [];
     private int minutes = 5;
@@ -34,6 +34,7 @@ internal sealed class GpuPage
     public GpuPage(IShell shell)
     {
         this.shell = shell;
+        routing=new GpuPanel(()=>(shell.Current, Ui.IsStale(shell.Current,shell.Settings.IntervalMs)));
         history = TrendHistory.For(shell);
         var layout = new StackPanel();
         layout.Children.Add(devices);

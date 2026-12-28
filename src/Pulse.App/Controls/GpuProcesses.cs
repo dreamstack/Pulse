@@ -32,7 +32,7 @@ internal sealed class GpuProcesses : StackPanel
         status.TextWrapping = TextWrapping.Wrap;
         status.Margin = new Thickness(0, 3, 0, 6);
         Children.Add(status);
-        string[] captions = ["Application / executable", "PID", "VRAM", "Shared", "Engine activity"];
+        string[] captions = ["Application / executable", "PID", "VRAM", "Shared", "Active GPU ▾"];
         for (int i = 0; i < captions.Length; i++)
         {
             var label = Ui.Label(captions[i], 12, "Muted", FontWeights.SemiBold);
@@ -143,6 +143,10 @@ internal sealed class GpuProcesses : StackPanel
             bar.Margin = new Thickness(0,3,0,0);
             engine.Children.Add(bar);
             Ui.Put(line, engine, 4);
+            engine.Cursor=System.Windows.Input.Cursors.Hand;
+            engine.MouseLeftButtonUp+=(_,e)=>{
+                if(Tag is string fileName && fileName.Length>0){GpuPanel.Edit(fileName,this);e.Handled=true;}
+            };
             Child = line;
         }
 
@@ -159,12 +163,13 @@ internal sealed class GpuProcesses : StackPanel
             load.Text = DeviceText.Activity(percent);
             kind.Text = percent == null ? "No engine data" : percent == 0 ? "Idle" :
                 string.IsNullOrEmpty(u.Engine) ? "Active" : "Active · " + u.Engine;
+            if(percent>0)kind.Text=GpuPanel.ActiveLabel(p,key)+" ▾";
             Ui.Color(kind,TextBlock.ForegroundProperty,percent>0 ? accent : "Muted");
             bar.Visibility=percent>0 ? Visibility.Visible : Visibility.Collapsed;
             Ui.Color(vram, TextBlock.ForegroundProperty, accent);
             bar.Set(percent, 100, accent);
             AutomationProperties.SetAutomationId(name, "GpuProcess_" + pid.Text);
-            ToolTip = $"{p.DisplayName}  ·  PID {pid.Text}\n{p.Id.Image}\nDedicated {vram.Text}  ·  Shared {shared.Text}  ·  {kind.Text}  {load.Text}";
+            ToolTip = $"{p.DisplayName}  ·  PID {pid.Text}\n{p.Id.Image}\nActive GPU: {GpuPanel.Observed(p)}\nDedicated {vram.Text}  ·  Shared {shared.Text}  ·  {kind.Text}  {load.Text}";
         }
     }
 }

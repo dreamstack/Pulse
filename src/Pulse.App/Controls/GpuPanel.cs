@@ -17,6 +17,7 @@ internal sealed class GpuPanel : StackPanel
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Pulse","gpu-routing-v2.json");
     private static GpuPanel? current;
     private GpuRules rules=new();
+    private readonly Func<(Snapshot,bool)> latest;
     private Snapshot frame=Snapshot.Empty;
     private bool stale=true;
     private bool locked;
@@ -28,8 +29,9 @@ internal sealed class GpuPanel : StackPanel
     private int outside;
     private DateTimeOffset seen;
 
-    public GpuPanel()
+    public GpuPanel(Func<(Snapshot,bool)> latest)
     {
+        this.latest=latest;
         current=this;
         var strip=new WrapPanel();
         Children.Add(strip);
@@ -116,7 +118,7 @@ internal sealed class GpuPanel : StackPanel
         parent.Items.Add(item);
         return item;
     }
-    private void Pick(Target? target,bool inference,FrameworkElement anchor)
+    private void Pick(Target? target,bool inference,UIElement anchor)
     {
         var menu=new ContextMenu{PlacementTarget=anchor,MaxHeight=410};
         var old=target!=null?rules.Effective(target):inference?rules.Ai:rules.Graphics;
@@ -167,9 +169,23 @@ internal sealed class GpuPanel : StackPanel
         };
         menu.IsOpen=true;
     }
-    public static void Edit(string file,FrameworkElement anchor)
+    public static string ActiveLabel(ProcessReading p,string key)
+    {
+        if(current==null||current.stale)return "Unknown";
+        var card=current.frame.Adapters.FirstOrDefault(a=>a.Key==key);
+        return card==null?"Unknown":"GPU "+current.frame.Adapters.IndexOf(card);
+    }
+    public static string Observed(ProcessReading p)
+    {
+        if(current==null||current.stale)return "Unknown";
+        var values=current.frame.Adapters.Where(a=>Rows.ValidPercent(p.Gpus.GetValueOrDefault(a.Key)?.Percent)>0)
+            .Select(a=>a.Name).ToArray();
+        return values.Length==0?"Unknown":string.Join(", ",values);
+    }
+    public static void Edit(string file,UIElement anchor)
     {
         if(current==null || current.locked)return;
+        (current.frame,current.stale)=current.latest();
         var matches=current.rules.Apps.Values.Where(t=>string.Equals(t.File,file,StringComparison.OrdinalIgnoreCase)).ToArray();
         if(matches.Length==1 && matches[0].Script==null) current.Pick(matches[0],matches[0].Ai,anchor);
         else current.Choose(file);
@@ -226,6 +242,7 @@ internal sealed class GpuPanel : StackPanel
     {
         try
         {
+            (frame,stale)=latest();
             if(stale)throw new InvalidOperationException("Wait for fresh GPU readings.");
             var rule=rules.Effective(t);
             var allowed=rule.Resolve(frame.Adapters,true);
