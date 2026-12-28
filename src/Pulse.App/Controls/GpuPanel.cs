@@ -24,6 +24,7 @@ internal sealed class GpuPanel : StackPanel
     private readonly Button ai, other, apps;
     private readonly TextBlock state=Ui.Label("",12,"Muted");
     private GpuRules? undo;
+    private string? draft;
     private readonly Button back;
     private (int Pid,long Created,Target App,string[] Allowed,DateTimeOffset Start)? watch;
     private int outside;
@@ -115,7 +116,7 @@ internal sealed class GpuPanel : StackPanel
     }
     private void Labels()
     {
-        ai.Content=Names(rules.Ai,true);
+        ai.Content=draft??Names(rules.Ai,true);
         ai.ToolTip=Names(rules.Ai,true,true)+" · CUDA visibility does not pool memory or guarantee simultaneous use.";
         other.Content=Names(rules.Graphics,false);
         other.ToolTip="Manual preference for graphics apps. Does not change monitor wiring.";
@@ -216,6 +217,7 @@ internal sealed class GpuPanel : StackPanel
                 if(!changed)selected.RemoveWhere(k=>frame.Adapters.Count(a=>a.StableId==k)!=1);
                 changed=true;foreach(var mode in modes)mode.IsChecked=false;
                 if(item.IsChecked)selected.Add(key!);else selected.Remove(key!);Summary();
+                if(target==null){draft=selected.Count==0?"Choose GPUs":Names(Route.Pick(selected.ToArray()),true);Labels();}
             }
             item.Checked+=OnToggle; item.Unchecked+=OnToggle;
         }
@@ -225,6 +227,7 @@ internal sealed class GpuPanel : StackPanel
             if(e.Key==Key.Enter && changed){menu.IsOpen=false;e.Handled=true;}
         };
         menu.Closed+=(_,_)=>{
+            if(target==null && inference){draft=null;Labels();}
             if(cancel||!changed)return;
             if(selected.Count==0){Warn("Select at least one GPU. Previous selection retained.");return;}
             Commit(Route.Pick(selected.ToArray()));
@@ -235,7 +238,7 @@ internal sealed class GpuPanel : StackPanel
     {
         if(current==null||current.stale)return "Unknown";
         var card=current.frame.Adapters.FirstOrDefault(a=>a.Key==key);
-        return card==null?"Unknown":"GPU "+current.frame.Adapters.IndexOf(card);
+        return card==null?"Unknown":DeviceText.Short(card.Name).Length<=16?DeviceText.Short(card.Name):"GPU "+current.frame.Adapters.IndexOf(card);
     }
     public static string Observed(ProcessReading p)
     {

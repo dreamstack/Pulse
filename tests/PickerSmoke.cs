@@ -26,7 +26,7 @@ internal static class PickerSmoke
             var table=new GpuProcesses();table.Update(frame,cards[1],false);
             root.Children.Add(Ui.Card(table));
             void Pump()=>app.Dispatcher.Invoke(()=>{},System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-            var w=new Window{Content=root,Background=(Brush)app.FindResource("Pulse.Background"),SizeToContent=SizeToContent.WidthAndHeight,WindowStyle=WindowStyle.None};
+            var w=new Window{Content=new Viewbox{Child=root,Stretch=Stretch.Uniform},Width=940,Height=310,Background=(Brush)app.FindResource("Pulse.Background"),WindowStyle=WindowStyle.None};
             w.Show();w.UpdateLayout();Pump();
             var flags=BindingFlags.Instance|BindingFlags.NonPublic;
             var button=(Button)typeof(GpuPanel).GetField("ai",flags)!.GetValue(panel)!;
@@ -37,11 +37,12 @@ internal static class PickerSmoke
             foreach(int i in new[]{3,4})
                 typeof(MenuItem).GetMethod("OnClick",flags)!.Invoke(menu.Items[i],null);
             Pump();menu.UpdateLayout();
+            if(!Equals(button.Content,"2 GPUs selected"))throw new Exception("Draft selection not visible");
             var visual=new DrawingVisual();
             using(var dc=visual.RenderOpen())
             {
                 dc.DrawRectangle(w.Background,null,new Rect(0,0,1150,430));
-                dc.DrawRectangle(new VisualBrush(root),null,new Rect(12,12,root.ActualWidth,root.ActualHeight));
+                dc.DrawRectangle(new VisualBrush(root){ViewboxUnits=System.Windows.Media.BrushMappingMode.Absolute,Viewbox=new Rect(0,0,root.ActualWidth,root.ActualHeight)},null,new Rect(12,12,root.ActualWidth,root.ActualHeight));
                 var pt=button.TranslatePoint(new Point(0,button.ActualHeight+4),root);
                 dc.DrawRectangle(new VisualBrush(menu),null,new Rect(pt.X+12,pt.Y+12,menu.ActualWidth,menu.ActualHeight));
             }
@@ -49,6 +50,8 @@ internal static class PickerSmoke
             var enc=new JpegBitmapEncoder{QualityLevel=88};enc.Frames.Add(BitmapFrame.Create(bmp));
             using(var file=File.Create("picker.jpg"))enc.Save(file);
             menu.IsOpen=false;Pump();
+            var saved=System.Text.Json.JsonSerializer.Deserialize<GpuRules>(File.ReadAllText(Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")!,"Pulse","gpu-routing-v2.json")))!;
+            if(saved.Ai.Keys.Length!=2)throw new Exception("Saved rule missing");
             if(!Equals(button.Content,"2 GPUs selected"))throw new Exception("Multi select: "+button.Content);
             w.Close();
             return 0;
