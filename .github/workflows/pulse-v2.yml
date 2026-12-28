@@ -2,6 +2,7 @@ name: Pulse v2 Windows validation
 on:
   push:
     branches: [release/pulse-v2]
+    paths-ignore: ['.github/workflows/publish-v2.yml','docs/RELEASE-V2.md']
 permissions:
   contents: read
 jobs:
