@@ -39,7 +39,7 @@ internal sealed class GpuPage
         var layout = new StackPanel();
         layout.Children.Add(devices);
         devices.SizeChanged += (_,_)=>ArrangeDevices();
-        layout.Children.Add(Ui.Card(routing));
+        var defaults=Ui.Card(routing); defaults.Margin=new Thickness(0,0,0,12); layout.Children.Add(defaults);
         var applications = Ui.Card(processes);
         applications.Margin = new Thickness(0,0,0,12);
         layout.Children.Add(applications);
@@ -148,7 +148,7 @@ internal sealed class GpuPage
         for (int index = 0; index < frame.Adapters.Length; index++)
         {
             var item = frame.Adapters[index];
-            cards[item.Key].Update(item, index, item.Key == current?.Key);
+            cards[item.Key].Update(item, index, item.Key == current?.Key,frame.Time,Ui.IsStale(frame,shell.Settings.IntervalMs));
         }
     }
 
@@ -230,7 +230,12 @@ internal sealed class GpuPage
         private readonly TextBlock title = Ui.Label("", 15, weight: FontWeights.Bold);
         private readonly TextBlock temp = Ui.Label("", 14);
         private readonly TextBlock capacity = Ui.Label("", 23, weight: FontWeights.Bold);
-        private readonly Meter meter = new(13);
+        private readonly Meter meter = new(6);
+        private readonly TextBlock stats=Ui.Label("",13,"Muted",FontWeights.SemiBold);
+        private readonly System.Windows.Shapes.Polyline memoryLine=new(){StrokeThickness=2};
+        private readonly System.Windows.Shapes.Polyline loadLine=new(){StrokeThickness=1.3,StrokeDashArray=new DoubleCollection{3,3}};
+        private readonly Queue<(DateTimeOffset time,double? memory,double? load)> series=new();
+        private readonly Canvas graph=new(){Height=48,ClipToBounds=true,Margin=new Thickness(0,6,0,0)};
         public Button Button { get; }
 
         public DeviceCard(string key, Action select)
@@ -240,7 +245,7 @@ internal sealed class GpuPage
             Button.HorizontalContentAlignment = HorizontalAlignment.Stretch;
             Button.BorderThickness = new Thickness(1.5);
             var panel = Ui.Grid(Ui.Star(), Ui.Auto);
-            Ui.Rows(panel, Ui.Auto, Ui.Auto, Ui.Auto);
+            Ui.Rows(panel, Ui.Auto, Ui.Auto, Ui.Auto,Ui.Auto,Ui.Auto);
             Ui.Put(panel, title);
             Ui.Put(panel, temp, 1);
             Grid.SetColumnSpan(capacity, 2);
@@ -248,17 +253,50 @@ internal sealed class GpuPage
             meter.Margin = new Thickness(0, 6, 0, 0);
             Grid.SetColumnSpan(meter, 2);
             Ui.Put(panel, meter, row: 2);
+            Grid.SetColumnSpan(stats,2);stats.Margin=new Thickness(0,5,0,0);Ui.Put(panel,stats,row:3);
+            Grid.SetColumnSpan(graph,2);Ui.Put(panel,graph,row:4);
+            graph.Children.Add(memoryLine);graph.Children.Add(loadLine);
+            Ui.Color(loadLine,System.Windows.Shapes.Shape.StrokeProperty,"Muted");
+            graph.SizeChanged+=(_,_)=>Draw();
             Button.Content = panel;
             System.Windows.Automation.AutomationProperties.SetAutomationId(Button, "Adapter_" + key);
         }
 
-        public void Update(Adapter adapter, int index, bool selected)
+        private void Draw()
+        {
+            if(series.Count<2){memoryLine.Points=new();loadLine.Points=new();return;}
+            var now=series.Last().time;
+            PointCollection Points(bool mem)
+            {
+                var points=new PointCollection();
+                foreach(var s in series)
+                {
+                    double? value=mem?s.memory:s.load;
+                    if(value==null){points.Clear();continue;}
+                    points.Add(new Point(graph.ActualWidth*(1-(now-s.time).TotalSeconds/60),46-44*Math.Clamp(value.Value,0,1)));
+                }
+                return points;
+            }
+            memoryLine.Points=Points(true);loadLine.Points=Points(false);
+        }
+        public void Update(Adapter adapter, int index, bool selected,DateTimeOffset time,bool stale)
         {
             title.Text = $"{(selected ? "●" : "○")}  GPU {index}   {DeviceText.Short(adapter.Name)}";
             title.ToolTip = adapter.Name;
             temp.Text = Ui.Degrees(adapter.Celsius);
             capacity.Text = Ui.Capacity(adapter.Used, adapter.Capacity);
             var accent = DeviceBadges.Accent(index);
+            stats.Text=$"VRAM   ·   {Ui.Percent(adapter.Utilization)} GPU   ·   {Ui.Watts(adapter.Watts)}";
+            graph.ToolTip="Last 60 seconds · solid VRAM · dashed GPU load";
+            Ui.Color(memoryLine,System.Windows.Shapes.Shape.StrokeProperty,accent);
+            if(stale) {series.Clear();memoryLine.Points=new();loadLine.Points=new();}
+            else if(series.Count==0||series.Last().time!=time)
+            {
+                if(series.Count>0 && (time-series.Last().time).TotalSeconds>15) series.Clear();
+                series.Enqueue((time,adapter.Capacity>0?adapter.Used/(double)adapter.Capacity.Value:null,adapter.Utilization/100));
+                while(series.Count>1 && (time-series.Peek().time).TotalSeconds>60)series.Dequeue();
+                Draw();
+            }
             meter.Set(adapter.Used, adapter.Capacity, accent);
             Ui.Color(title, TextBlock.ForegroundProperty, accent);
             Ui.Color(Button, Control.BackgroundProperty, "Surface");

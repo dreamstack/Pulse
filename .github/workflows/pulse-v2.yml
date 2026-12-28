@@ -57,6 +57,24 @@ jobs:
             $remove=Start-Process msiexec.exe -ArgumentList "/x `"$msi`" /qn /norestart" -Wait -PassThru
             if ($remove.ExitCode -ne 0 -or (Test-Path $exe)) {throw 'Uninstall failed'}
           }
+      - name: Render the GPU panel with isolated synthetic data and exercise multiple selection
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $src='src/Pulse.App'
+          Copy-Item tests/PickerSmoke.cs "$src/PickerSmoke.cs"
+          $file="$src/Controls/GpuPanel.cs"
+          (Get-Content $file -Raw).Replace('private bool locked;', 'private ContextMenu? testMenu; private bool locked;').Replace('var menu=Menu(anchor);','var menu=Menu(anchor);testMenu=menu;') | Set-Content $file
+          $file="$src/Program.cs"
+          (Get-Content $file -Raw).Replace('var signIn =','if(args.Length==0)return PickerSmoke.Run(); var signIn =') | Set-Content $file
+          . ./scripts/Env.ps1
+          Invoke-CheckedDotnet build src/Pulse.App/Pulse.App.csproj --no-restore -c Release -o artifacts/picker
+          $proc=Start-Process artifacts/picker/Pulse.exe -WorkingDirectory $PWD -PassThru
+          if (!$proc.WaitForExit(35000)){throw 'Picker test timed out'}
+          if (Test-Path picker-error.txt){Get-Content picker-error.txt;throw 'Picker check failed'}
+          $data=[Convert]::ToBase64String([IO.File]::ReadAllBytes("$PWD/picker.jpg"))
+          for($i=0;$i -lt $data.Length;$i+=3000){Write-Output ("UIRENDER="+$data.Substring($i,[Math]::Min(3000,$data.Length-$i)))}
+          if ($proc.ExitCode -ne 0){throw 'Picker check failed'}
       - uses: actions/upload-artifact@v4
         with:
           name: Pulse-v2-win-x64

@@ -316,4 +316,54 @@
         <Setter Property="BorderBrush" Value="{DynamicResource Pulse.Border}" />
         <Setter Property="Padding" Value="8,5" />
     </Style>
+    <ControlTemplate x:Key="GpuMenu" TargetType="ContextMenu">
+        <Border Background="{DynamicResource Pulse.Surface}" BorderBrush="{DynamicResource Pulse.Border}" BorderThickness="1" CornerRadius="9" Padding="5" MinWidth="240">
+          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False">
+            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+          </ScrollViewer>
+        </Border>
+    </ControlTemplate>
+    <ControlTemplate x:Key="GpuOption" TargetType="MenuItem">
+      <Border Name="tile" CornerRadius="5" Padding="10,6" Background="Transparent" MinHeight="31">
+        <Grid>
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <Border x:Name="mark" Width="16" Height="16" CornerRadius="3" BorderThickness="1" BorderBrush="{DynamicResource Pulse.Muted}" Visibility="Collapsed" Margin="0,0,10,0">
+            <Path x:Name="tick" Stroke="{DynamicResource Pulse.OnMint}" StrokeThickness="2" Data="M 2,7 L 6,11 L 13,3" Visibility="Collapsed"/>
+          </Border>
+          <ContentPresenter Grid.Column="1" VerticalAlignment="Center" ContentSource="Header" RecognizesAccessKey="False"/>
+          <TextBlock Grid.Column="2" x:Name="arrow" Visibility="Collapsed" Text="›" Margin="14,0,0,0" VerticalAlignment="Center"/>
+          <Popup Name="PART_Popup" IsOpen="{Binding IsSubmenuOpen,RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Placement="Right" Focusable="False">
+            <Border CornerRadius="8" Background="{DynamicResource Pulse.Surface}" BorderBrush="{DynamicResource Pulse.Border}" BorderThickness="1" Padding="5">
+              <ItemsPresenter/>
+            </Border>
+          </Popup>
+        </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="HasItems" Value="True"><Setter TargetName="arrow" Property="Visibility" Value="Visible"/></Trigger>
+        <Trigger Property="IsCheckable" Value="True"><Setter TargetName="mark" Property="Visibility" Value="Visible"/></Trigger>
+        <Trigger Property="Tag" Value="radio"><Setter TargetName="mark" Property="CornerRadius" Value="8"/></Trigger>
+        <Trigger Property="IsChecked" Value="True">
+          <Setter TargetName="mark" Property="Background" Value="{DynamicResource Pulse.Mint}"/>
+          <Setter TargetName="mark" Property="BorderBrush" Value="{DynamicResource Pulse.Mint}"/>
+          <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+          <Setter TargetName="tile" Property="Background" Value="{DynamicResource Pulse.Selected}"/>
+        </Trigger>
+        <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="tile" Property="Background" Value="{DynamicResource Pulse.Raised}"/><Setter Property="Foreground" Value="{DynamicResource Pulse.Mint}"/></Trigger>
+        <Trigger Property="IsEnabled" Value="False"><Setter TargetName="tile" Property="Opacity" Value=".57"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <ControlTemplate x:Key="GpuSelect" TargetType="Button">
+      <Border x:Name="box" BorderThickness="1" BorderBrush="{DynamicResource Pulse.Border}" CornerRadius="5" Background="{DynamicResource Pulse.Background}" Padding="10,4">
+        <DockPanel>
+          <Path x:Name="chevron" DockPanel.Dock="Right" Data="M0,0 L5,5 L10,0" Stroke="{DynamicResource Pulse.Text}" StrokeThickness="1.5" VerticalAlignment="Center" Margin="10,0,0,0"/>
+          <TextBlock Text="{Binding Content,RelativeSource={RelativeSource TemplatedParent}}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FontSize="14"/>
+        </DockPanel>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Pulse.Mint}"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Pulse.Mint}"/></Trigger>
+        <Trigger Property="Tag" Value="open"><Setter TargetName="box" Property="BorderBrush" Value="{DynamicResource Pulse.Mint}"/><Setter TargetName="chevron" Property="Data" Value="M0,5 L5,0 L10,5"/></Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate>
 </ResourceDictionary>
