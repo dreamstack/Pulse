@@ -6,7 +6,7 @@ on:
 permissions: {}
 jobs:
   release:
-    if: github.repository == 'dreamstack/Pulse' && github.event.before == '4053f4763efe4c68df25833f0bc8765aa7a54e27'
+    if: github.repository == 'dreamstack/Pulse' && github.event.before == '42d8df5b24a95e0a3726c29ec4403ffdf40895ee'
     runs-on: ubuntu-latest
     permissions:
       actions: read
@@ -18,15 +18,15 @@ jobs:
           GH_REPO: dreamstack/Pulse
         run: |
           set -euo pipefail
-          test "$(gh run view 52248758160 --json headSha,conclusion -q '.headSha + ":" + .conclusion')" = '764461282d6b8f9a20366a18c6d90121b003da8f:success'
-          gh api "repos/dreamstack/Pulse/compare/764461282d6b8f9a20366a18c6d90121b003da8f...$GITHUB_SHA" --jq '.files[].filename' > changed.txt
+          test "$(gh run view 52251950024 --json headSha,conclusion -q '.headSha + ":" + .conclusion')" = '42d8df5b24a95e0a3726c29ec4403ffdf40895ee:success'
+          gh api "repos/dreamstack/Pulse/compare/42d8df5b24a95e0a3726c29ec4403ffdf40895ee...$GITHUB_SHA" --jq '.files[].filename' > changed.txt
           if grep -Ev '^([.]github/workflows/(publish-v2|pulse-v2)[.]yml|docs/RELEASE-V2[.]md)$' changed.txt; then exit 1; fi
-          gh run download 52248758160 -n Pulse-v2-win-x64
-          echo 'C935D6AD7FB11E5AFCC599BB94BBF50F4D0B2E5E52BC6249FBEC765E3894E52A  Pulse-win-x64.msi' | sha256sum -c -
+          gh run download 52251950024 -n Pulse-v2-win-x64
+          echo '030F600368BB8B93003225B78FF2A029C59A3E121AA9813B25B6A863AAC4E554  Pulse-win-x64.msi' | sha256sum -c -
           sha256sum -c Pulse-win-x64.msi.sha256
           sha256sum -c Pulse-win-x64.zip.sha256
           cat >notes.md <<'NOTES'
-          ## Pulse 2.0 preview 1 for Windows 11 x64
+          ## Pulse 2.0.1 preview 2 for Windows 11 x64
           
           ### Choose your download
           * **Pulse-win-x64.msi** installs for the current user and upgrades an existing Pulse MSI installation. Exit Pulse from the tray first.
@@ -34,7 +34,14 @@ jobs:
           * Both packages include .NET, are unsigned and have matching SHA-256 files. No additional drivers or models are bundled.
           * [Keep or download Pulse 1.3.1](https://github.com/dreamstack/Pulse/releases/tag/v1.3.1-preview.1). No automatic upgrade. To roll back an MSI upgrade, uninstall v2 before reinstalling 1.3.1.
           
-          ### What changed
+          ### Updated interface
+          * Global defaults now use separate labels and compact dropdowns with dark backgrounds, themed borders and checkmarks. Device IDs stay in tooltips. Duplicate names include the GPU number.
+          * The AI menu shows the selection count. Unsupported devices stay visible but disabled. Choose one or more supported GPUs, then click outside to save, or press Escape to cancel.
+          * Each GPU card tracks the last minute of VRAM and load as solid and dashed lines. The larger history chart stays available. Search Running apps by name or PID and click the GPU button in a row to change a preference.
+          * Windows automation exercised the actual WPF picker with two simulated NVIDIA cards and an unavailable Radeon. Real multi-GPU inference still needs hardware verification.
+          * [Previous v2 preview](https://github.com/dreamstack/Pulse/releases/tag/v2.0.0-preview.1). The new MSI upgrades the older installation. Exit Pulse first. Use the portable download to try this version without replacing the old program.
+          
+          ### GPU preferences carried forward
           * GPU now has two autosaved defaults. AI inference supports App default, All supported GPUs, or a selected set of NVIDIA GPUs with stable UUIDs. All other apps supports System default or one graphics preference. Undo restores the previous change.
           * Right-click an executable in Overview or GPU, or click its Active GPU cell. Pick a workload and save a per-app exception. Choose Use global default to remove that exception. GPU rules live in gpu-routing-v2.json in your Pulse profile.
           * Use Add app to register a trusted CUDA executable, Ollama server or ComfyUI Python interpreter plus main.py. Choose Apps and Launch through Pulse. Selected device UUIDs are passed to the child through CUDA_VISIBLE_DEVICES. Missing or ambiguous selected hardware blocks launch. No global environment edits.
@@ -46,5 +53,5 @@ jobs:
           * The experimental GPU detection patch is excluded. A busy card can still have no identified active process. Live multi-GPU workloads and display layouts need hardware testing. As in 1.3.1, leave Recycle Bin automation off pending independent validation.
           * Tested on a clean GitHub Windows runner with Release build, unit checks, package checksums, MSI install, application startup and uninstall. Hardware-specific and interactive acceptance tests remain outstanding.
           NOTES
-          gh release create v2.0.0-preview.1 Pulse-win-x64.msi Pulse-win-x64.msi.sha256 Pulse-win-x64.zip Pulse-win-x64.zip.sha256 --target "$GITHUB_SHA" --prerelease --title 'Pulse 2.0 preview 1 | GPU preferences for Windows 11' --notes-file notes.md
-          gh release view v2.0.0-preview.1 --json url,assets,targetCommitish
+          gh release create v2.0.1-preview.2 Pulse-win-x64.msi Pulse-win-x64.msi.sha256 Pulse-win-x64.zip Pulse-win-x64.zip.sha256 --target "$GITHUB_SHA" --prerelease --title 'Pulse 2.0.1 preview 2 | Updated GPU dashboard for Windows 11' --notes-file notes.md
+          gh release view v2.0.1-preview.2 --json url,assets,targetCommitish
