@@ -23,6 +23,7 @@ internal sealed class GpuPage
     private readonly TextBlock[] ticks = Enumerable.Range(0, 5).Select(_ => Ui.Label("", 12, "Muted")).ToArray();
     private readonly TrendChart chart = new("Dedicated VRAM history in GiB", "Mint") { MinHeight = 112 };
     private readonly StackPanel modelRows = new();
+    private readonly GpuPanel routing = new();
     private readonly GpuProcesses processes = new();
     private Model[] models = [];
     private int minutes = 5;
@@ -37,6 +38,7 @@ internal sealed class GpuPage
         var layout = new StackPanel();
         layout.Children.Add(devices);
         devices.SizeChanged += (_,_)=>ArrangeDevices();
+        layout.Children.Add(Ui.Card(routing));
         var applications = Ui.Card(processes);
         applications.Margin = new Thickness(0,0,0,12);
         layout.Children.Add(applications);
@@ -116,6 +118,7 @@ internal sealed class GpuPage
         chart.Update(history.Read(ChartSource.Vram, current?.Key, TimeSpan.FromMinutes(minutes)), current?.Capacity, stale);
         for (int i = 0; i < ticks.Length; i++)
             ticks[i].Text = current?.Capacity is long capacity ? Ui.Bytes((long)(capacity * (1 - i / (double)(ticks.Length-1)))) : "";
+        routing.Update(frame,stale);
         processes.Update(frame, current, stale);
         UpdateModels();
     }

@@ -339,6 +339,8 @@ internal sealed class ProcessTable : Grid
                 return entry;
             }
             Add("Application details", () => ShowDetails(shown));
+            if(shown.Members.Count>0 && !string.IsNullOrEmpty(shown.Members[0].Id.Image))
+                Add("GPU preference…",()=>GpuPanel.Edit(shown.Members[0].Id.Image,menu.PlacementTarget));
             var stop = Add("Close gracefully…", () =>
             {
                 if (!Ui.IsStale(shell.Current, shell.Settings.IntervalMs))

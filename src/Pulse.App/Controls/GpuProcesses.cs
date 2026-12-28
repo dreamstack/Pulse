@@ -115,6 +115,15 @@ internal sealed class GpuProcesses : StackPanel
 
         public ProcessLine()
         {
+            ContextMenu = new ContextMenu();
+            ContextMenu.Opened += (_,_)=>{
+                var menu=ContextMenu!;
+                menu.Items.Clear();
+                var image=Tag as string;
+                var action=new MenuItem{Header="GPU preference…",IsEnabled=!string.IsNullOrEmpty(image)};
+                action.Click+=(_,_)=>GpuPanel.Edit(image!,this);
+                menu.Items.Add(action);
+            };
             Height = 44;
             BorderThickness = new Thickness(0,1,0,0);
             Ui.Color(this, BorderBrushProperty, "GridLine");
@@ -139,6 +148,7 @@ internal sealed class GpuProcesses : StackPanel
 
         public void Show(ProcessReading p, string key, string accent)
         {
+            Tag=p.Id.Image;
             var u = p.Gpus[key];
             var percent = Rows.ValidPercent(u.Percent);
             name.Text = p.DisplayName;

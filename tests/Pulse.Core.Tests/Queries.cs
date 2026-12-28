@@ -5,6 +5,28 @@ using static Fixtures;
 
 public static class Queries
 {
+    public static void Test_RoutingV2()
+    {
+        var a=Dashboard().Adapters[0] with { StableId="nvidia:00000000-0000-0000-0000-000000000001" };
+        var b=a with { StableId="nvidia:00000000-0000-0000-0000-000000000002" };
+        var target=new Pulse.Core.Target("worker.exe","CUDA");
+        var rules=new GpuRules{Ai=Route.Pick(a.StableId!,b.StableId!)};
+        var plan=GpuLaunch.Plan(target,rules.Effective(target),[b,a]);
+        Equal("GPU-"+a.StableId![7..]+",GPU-"+b.StableId![7..],plan.Environment["CUDA_VISIBLE_DEVICES"]);
+        rules.Overrides[target.Id]=Route.Native;
+        Equal("default",rules.Effective(target).Mode);
+        rules.Overrides.Clear();
+        Equal(2,rules.Effective(target).Resolve([a,b],true).Length);
+        foreach(var set in new[]{new[]{a},new[]{a,b,b}})
+        {
+            bool refused=false;
+            try {rules.Ai.Resolve(set,true);} catch(InvalidOperationException){refused=true;}
+            That(refused);
+        }
+        Equal(2,new Route("all",[]).Resolve([a,b,a with {StableId=null}],true).Length);
+        Equal("serve",GpuLaunch.Plan(target with {Backend="Ollama"},Route.Native,[a]).ArgumentList.Single());
+    }
+
     public static void Test_ActiveGpuIndependentOfMemory()
     {
         var frame=Dashboard();
